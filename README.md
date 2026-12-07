@@ -62,11 +62,15 @@ $$
 $$
 
 $$
-\text{raw\_ratio} = \begin{cases} \frac{1.0 - D}{\text{denom}} & \text{if } \text{denom} > 0 \\ 0.25 & \text{otherwise} \end{cases}
+\text{raw\\_ratio} =
+\begin{cases}
+\frac{1.0 - D}{\text{denom}} & \text{if } \text{denom} > 0 \\
+0.25 & \text{otherwise}
+\end{cases}
 $$
 
 $$
-\text{ratio} = \max\left(0.18, \vert{}\text{raw\_ratio}\vert{}\right)
+\text{ratio} = \max\left(0.18, \vert{}\text{raw\\_ratio}\vert{}\right)
 $$
 
 $$
@@ -100,23 +104,23 @@ Uniform mesh offsets often cause internal self-intersections when inner surfaces
 Given user-specified wall thickness $t$:
 
 $$
-\text{local\_wall} = t \cdot E(\theta)
+\text{local\\_wall} = t \cdot E(\theta)
 $$
 
 $$
-\text{safe\_max\_wall} = 0.75 \cdot \min(r_x, r_z)
+\text{safe\\_max\\_wall} = 0.75 \cdot \min(r_x, r_z)
 $$
 
 $$
-\text{safe\_wall} = \min(\text{local\_wall}, \text{safe\_max\_wall})
+\text{safe\\_wall} = \min(\text{local\\_wall}, \text{safe\\_max\\_wall})
 $$
 
 $$
-r_{x,\text{inner}} = \max\left(10^{-4}, r_x - \text{safe\_wall}\right)
+r_{x,\text{inner}} = \max\left(10^{-4}, r_x - \text{safe\\_wall}\right)
 $$
 
 $$
-r_{z,\text{inner}} = \max\left(10^{-4}, r_z - \text{safe\_wall}\right)
+r_{z,\text{inner}} = \max\left(10^{-4}, r_z - \text{safe\\_wall}\right)
 $$
 
 When the **Build inner wall** option is disabled, $r_{x,\text{inner}}$ and $r_{z,\text{inner}}$ are skipped, and no inner mesh wall is generated.

@@ -64,11 +64,15 @@ $$
 $$
 
 $$
-\text{razao\_bruta} = \begin{cases} \frac{1.0 - D}{\text{denom}} & \text{se } \text{denom} > 0 \\ 0.25 & \text{caso contrário} \end{cases}
+\text{razao\\_bruta} =
+\begin{cases}
+\frac{1.0 - D}{\text{denom}} & \text{se } \text{denom} > 0 \\
+0.25 & \text{caso contrário}
+\end{cases}
 $$
 
 $$
-\text{razao} = \max\left(0.18, \vert{}\text{razao\_bruta}\vert{}\right)
+\text{razao} = \max\left(0.18, \vert{}\text{razao\\_bruta}\vert{}\right)
 $$
 
 $$
@@ -102,23 +106,23 @@ Deslocamentos uniformes de malha frequentemente geram auto-intersecções intern
 Dada a espessura de parede $t$ informada pelo usuário:
 
 $$
-\text{parede\_local} = t \cdot E(\theta)
+\text{parede\\_local} = t \cdot E(\theta)
 $$
 
 $$
-\text{parede\_max\_segura} = 0.75 \cdot \min(r_x, r_z)
+\text{parede\\_max\\_segura} = 0.75 \cdot \min(r_x, r_z)
 $$
 
 $$
-\text{parede\_segura} = \min(\text{parede\_local}, \text{parede\_max\_segura})
+\text{parede\\_segura} = \min(\text{parede\\_local}, \text{parede\\_max\\_segura})
 $$
 
 $$
-r_{x,\text{interna}} = \max\left(10^{-4}, r_x - \text{parede\_segura}\right)
+r_{x,\text{interna}} = \max\left(10^{-4}, r_x - \text{parede\\_segura}\right)
 $$
 
 $$
-r_{z,\text{interna}} = \max\left(10^{-4}, r_z - \text{parede\_segura}\right)
+r_{z,\text{interna}} = \max\left(10^{-4}, r_z - \text{parede\\_segura}\right)
 $$
 
 Quando a opção **Construir parede interna** está desativada, $r_{x,\text{interna}}$ e $r_{z,\text{interna}}$ não são calculados e nenhuma malha interna é gerada.
@@ -144,7 +148,11 @@ Para enrolamento no sentido **Horário (CW / Sinistral)**, os valores de $\theta
 Em seguida, as coordenadas canônicas são mapeadas para o sistema do mundo com base no **Eixo de Enrolamento** selecionado ($X$, $Y$ ou $Z$) e somadas às coordenadas da **Origem** $(O_x, O_y, O_z)$:
 
 $$
-\begin{aligned} \text{Eixo } Z: \quad & (X, Y, Z) = (X_c + O_x, Y_c + O_y, Z_c + O_z) \\ \text{Eixo } X: \quad & (X, Y, Z) = (Z_c + O_x, Y_c + O_y, -X_c + O_z) \\ \text{Eixo } Y: \quad & (X, Y, Z) = (X_c + O_x, Z_c + O_y, -Y_c + O_z) \end{aligned}
+\begin{aligned}
+\text{Eixo } Z: \quad & (X, Y, Z) = (X_c + O_x, Y_c + O_y, Z_c + O_z) \\
+\text{Eixo } X: \quad & (X, Y, Z) = (Z_c + O_x, Y_c + O_y, -X_c + O_z) \\
+\text{Eixo } Y: \quad & (X, Y, Z) = (X_c + O_x, Z_c + O_y, -Y_c + O_z)
+\end{aligned}
 $$
 
 ### 6. Alinhamento de Normais dos Polígonos e Consistência de Orientação
